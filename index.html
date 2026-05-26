@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha's English Class: Jane Eyre</title>
+    <!-- Tailwind CSS for modern utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            50: '#fdfbf7',
+                            100: '#f4efe6',
+                            200: '#eadecb',
+                            900: '#2c1a04',
+                        },
+                        burgundy: {
+                            50: '#fbf3f5',
+                            100: '#f7e7eb',
+                            600: '#800020',
+                            700: '#66001a',
+                            800: '#4d0013',
+                            900: '#33000d',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Playfair Display', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styled date picker with a white calendar icon */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+        /* Custom scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Lock icon for checked answers */
+        .locked-input {
+            background-color: #f3f4f6 !important;
+            color: #4b5563 !important;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-parchment-100 text-parchment-900 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-burgundy-800 text-white shadow-md sticky top-0 z-50 py-4 px-6 border-b-4 border-burgundy-600">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-burgundy-700 rounded-lg">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-serif font-bold tracking-tight">Mr. Rocha’s English Class</h1>
+                    <p class="text-xs md:text-sm text-burgundy-100 font-medium">Interactive Literature Unit: Jane Eyre</p>
+                </div>
+            </div>
+            
+            <!-- Student Demographics Panel -->
+            <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                <div class="flex-1 md:flex-initial">
+                    <input type="text" id="student-name" placeholder="Enter Your Name..." 
+                           class="w-full px-3 py-2 bg-burgundy-900 text-white placeholder-burgundy-200 rounded border border-burgundy-600 focus:outline-none focus:ring-2 focus:ring-burgundy-100 text-sm">
+                </div>
+                <div>
+                    <!-- Dropdown Calendar with white icon -->
+                    <input type="date" id="lesson-date" 
+                           class="px-3 py-2 bg-burgundy-900 text-white rounded border border-burgundy-600 focus:outline-none focus:ring-2 focus:ring-burgundy-100 text-sm cursor-pointer">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Live Progress Bar -->
+        <div class="max-w-6xl mx-auto mt-4">
+            <div class="flex justify-between text-xs text-burgundy-100 mb-1">
+                <span id="step-indicator">Step 1 of 10: Start Thinking</span>
+                <span id="progress-percent">0% Completed</span>
+            </div>
+            <div class="w-full bg-burgundy-900 rounded-full h-2.5 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-amber-400 to-white h-2.5 transition-all duration-500 ease-out" style="width: 10%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-4xl mx-auto w-full px-4 md:px-6 py-8 flex-grow">
+        
+        <!-- ================= STEP 1: START THINKING ================= -->
+        <section id="step-1" class="step-section space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <div class="border-b border-parchment-200 pb-4 mb-6">
+                    <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 1</span>
+                    <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2">Start Thinking...</h2>
+                    <p class="text-sm text-gray-500 italic mt-1">Reflect on the nature of bullying, authority, and personal justice.</p>
+                </div>
+                
+                <div class="space-y-6" id="act1-form">
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">1. If you saw someone being bullied, what would you do?</label>
+                        <textarea id="act1-q1" rows="3" class="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 focus:border-transparent outline-none transition duration-150" placeholder="Type your personal reflection here..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">2. 'Bullies never prosper.' What does this mean? Do you think it's true?</label>
+                        <textarea id="act1-q2" rows="3" class="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 focus:border-transparent outline-none transition duration-150" placeholder="Type your opinion here..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">3. How would you feel if someone accused you of something you hadn't done?</label>
+                        <textarea id="act1-q3" rows="3" class="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 focus:border-transparent outline-none transition duration-150" placeholder="Describe your reaction here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Video Integration below start thinking questions in Activity 1 -->
+                <div class="mt-6 p-4 bg-parchment-50 border border-parchment-200 rounded-lg flex flex-col items-center gap-2">
+                    <span class="text-sm font-semibold text-burgundy-800 self-start mb-2">Reflective Introduction Video</span>
+                    <video class="w-full rounded-lg border border-parchment-200 shadow-md" controls preload="metadata">
+                        <source src="video1.mp4" type="video/mp4">
+                        <source src="video1.webm" type="video/webm">
+                        <source src="video1.ogv" type="video/ogg">
+                        Your browser does not support the video element.
+                    </video>
+                    <span class="text-xs text-gray-500 font-mono w-full text-center">video1.mp4</span>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity1()" id="btn-check-act1" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Lock Answers
+                    </button>
+                    <span id="act1-status" class="text-sm font-medium text-gray-500">Not locked yet</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 2: BACKGROUND & ORIGINAL EXCERPT ================= -->
+        <section id="step-2" class="step-section hidden space-y-6">
+            <!-- Activity 2: Background -->
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 2</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-4">Background Setting</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            <strong>Jane Eyre</strong> is an orphan who lives with her cruel aunt, Mrs Reed, and her cousins in Gateshead, their huge house. Jane is unwanted and bullied by the whole family. Jane is reading alone in the dining room.
+                        </p>
+                    </div>
+                    <!-- Activity 2 Image Container with fallback -->
+                    <div class="w-full h-56 bg-parchment-100 border border-parchment-200 rounded-lg overflow-hidden shadow-inner flex flex-col justify-center items-center p-2 relative">
+                        <img src="image1.png" alt="Jane Eyre Illustration" onerror="this.style.display='none'; document.getElementById('image-fallback').style.display='flex';" class="w-full h-full object-contain">
+                        <div id="image-fallback" class="hidden flex-col items-center justify-center text-center p-4">
+                            <svg class="w-12 h-12 text-burgundy-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <p class="text-xs text-parchment-900 font-serif italic">Gateshead Manor Landscape (image1.png)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3: Text & Audio -->
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 3</span>
+                <div class="flex flex-col gap-4 mt-2 mb-4 border-b border-gray-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold text-burgundy-800">Charlotte Brontë's Jane Eyre (1847)</h2>
+                        <p class="text-sm text-gray-500 italic mb-4">Read and listen to the dramatic confrontation between young Jane and John Reed.</p>
+                        
+                        <!-- Audio Player Integration below instructions -->
+                        <div class="w-full bg-parchment-100 p-3 rounded-lg border border-parchment-200 flex flex-col items-center gap-2">
+                            <audio id="novel-audio" class="w-full" controls preload="metadata">
+                                <source src="audio1.mp3" type="audio/mpeg">
+                                <source src="audio1.wav" type="audio/wav">
+                                <source src="audio1.ogg" type="audio/ogg">
+                                Your browser does not support the audio element.
+                            </audio>
+                            <span class="text-xs text-gray-500 font-mono w-full text-center">audio1.mp3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Excerpt Text Box -->
+                <div class="bg-parchment-50 border border-parchment-200 rounded-lg p-6 max-h-[500px] overflow-y-auto font-serif text-sm md:text-base leading-relaxed text-gray-800 space-y-4">
+                    <p class="font-bold text-center border-b border-parchment-200 pb-2 mb-4 text-burgundy-800">JANE EYRE (1847) Charlotte Brontë</p>
+                    <p>John Reed was a schoolboy of fourteen years old; four years older than I, for I was but ten: large and stout for his age, with a dingy and unwholesome skin; thick lineaments in a spacious visage, heavy limbs and large extremities. He 5 <strong class="text-burgundy-800">gorged</strong> himself habitually at table, which made him <strong class="text-burgundy-800">bilious</strong>, and gave him a dim and bleared eye and flabby cheeks. He ought now to have been at school; but his mama had taken him home for a month or two, 'on account of his delicate health.' Mr Miles, the master, affirmed that he would do 10 very well if he had fewer cakes and sweetmeats sent him from home; but the mother's heart turned from an opinion so harsh, and inclined rather to the more refined idea that John's sallowness was owing to over-application and, perhaps, to <strong class="text-burgundy-800">pining</strong> after home.</p>
+                    
+                    <p>15 John had not much affection for his mother and sisters, and an <strong class="text-burgundy-800">antipathy</strong> to me. He bullied and punished me; not two or three times in the week, nor once or twice in the day, but continually: every nerve I had feared him, and every morsel of flesh in my bones shrank when he came near. 20 There were moments when I was <strong class="text-burgundy-800">bewildered</strong> by the terror he inspired, because I had no appeal whatever against either his menaces or his inflictions; the servants did not like to offend their young master by taking my part against him, and Mrs Reed was blind and deaf on the subject: she 25 never saw him strike or heard him abuse me, though he did both now and then in her very presence, more frequently, however, behind her back.</p>
+                    
+                    <p>Habitually obedient to John, I came up to his chair: he spent some three minutes in thrusting out his tongue at me as far as he 30 could without damaging the roots: I knew he would soon strike, and while dreading the blow, I <strong class="text-burgundy-800">mused</strong> on the disgusting and ugly appearance of him who would presently deal it. I wonder if he read that notion in my face; for, all at once, without speaking, he struck suddenly and strongly. I <strong class="text-burgundy-800">tottered</strong>, and on regaining my 34 equilibrium retired back a step or two from his chair.</p>
+                    
+                    <p>'That is for your <strong class="text-burgundy-800">impudence</strong> in answering mama awhile since,' said he, 'and for your sneaking way of getting behind curtains, and for the look you had in your eyes two minutes since, you rat!'</p>
+                    
+                    <p>Accustomed to John Reed's abuse, I never had an idea of 40 replying to it; my care was how to endure the blow which would certainly follow the insult.</p>
+                    
+                    <p>'What were you doing behind the curtain?' he asked.</p>
+                    
+                    <p>'I was reading.'</p>
+                    
+                    <p>'Show the book.'</p>
+                    
+                    <p>45 I returned to the window and fetched it thence.</p>
+                    
+                    <p>'You have no business to take our books; you are a dependent, mama says; you have no money; your father left you none; you ought to beg, and not to live here with the gentlemen's children like us, and eat the same meals we do, and wear clothes at our mama's expense. 50 Now, I'll teach you to rummage my bookshelves: for they are mine; all the house belongs to me, or will do in a few years. Go and stand by the door, out of the way of the mirror and the windows.'</p>
+                    
+                    <p>I did so, not at first aware what was his intention; but when I saw him lift and poise the book and stand in act to 54 hurl it, I instinctively started aside with a cry of alarm: not soon enough, however; the volume was flung, it hit me, and I fell, striking my head against the door and cutting it. The cut bled, the pain was sharp: my terror had passed its climax; other feelings succeeded.</p>
+                    
+                    <p>'Wicked and cruel boy!' I said. 'You are like a murderer – you 60 are like a slave-driver – you are like the Roman emperors!'</p>
+                    
+                    <p>I had read Goldsmith's History of Rome, and had formed my opinion of Nero, Caligula, etc. Also I had drawn parallels in silence, which I never thought thus to have declared aloud.</p>
+                    
+                    <p>'What! what!' he cried. 'Did she say that to me? Did you hear 65 her, Eliza and Georgiana? Won't I tell mama? but first –'</p>
+                    
+                    <p>He ran headlong at me: I felt him grasp my hair and my shoulder: he had closed with a desperate thing. I really saw in him a tyrant, a murderer. I felt a drop or two of blood from my head trickle down my neck, and was sensible of somewhat 70 pungent suffering: these sensations for the time predominated over fear, and I received him in frantic sort.</p>
+                    
+                    <p>I don't very well know what I did with my hands, but he called me 'Rat! Rat!' and bellowed out aloud. Aid was near him: Eliza and Georgiana had run for Mrs Reed, who was gone upstairs: 75 she now came upon the scene, followed by Bessie and her maid Abbot. We were <strong class="text-burgundy-800">parted</strong>: I heard the words –</p>
+                    
+                    <p>'Dear! dear! What a fury to fly at Master John!'</p>
+                    
+                    <p>'Did ever anybody see such a picture of passion!'</p>
+                    
+                    <p>Then Mrs Reed subjoined –</p>
+                    
+                    <p>80 'Take her away to the red-room, and lock her in there.' Four hands were immediately laid upon me, and I was borne upstairs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 3: GLOSSARY MATCHING ================= -->
+        <section id="step-3" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 4</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Glossary Matching</h2>
+                <p class="text-sm text-gray-500 mb-6">Match the definitions with the words in bold in the text.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">1</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q1" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">sick and likely to vomit</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">2</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q2" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">to eat until you are unable to eat any more</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">3</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q3" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">a feeling of sadness or longing due to the absence of something or someone</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">4</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q4" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">a feeling of strong dislike, opposition, or anger</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">5</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q5" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">confused and uncertain</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">6</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q6" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">to think about something carefully and for a long time</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">7</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q7" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">to walk with difficulty in a way that looks as if you are about to fall</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">8</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q8" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">rudeness and not showing respect</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">9</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q9" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">unpleasantly strong (smell)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 flex items-center justify-center bg-burgundy-100 text-burgundy-800 font-bold rounded-full text-sm">10</span>
+                            <div class="flex-grow flex items-center gap-2 bg-gray-50 p-2 rounded border border-gray-200">
+                                <select id="act4-q10" class="act4-select bg-white border border-gray-300 rounded p-1 text-sm font-semibold text-burgundy-800">
+                                    <option value="">-- Choose Word --</option>
+                                    <option value="bilious">bilious</option>
+                                    <option value="gorge">gorge</option>
+                                    <option value="pine">pine</option>
+                                    <option value="antipathy">antipathy</option>
+                                    <option value="bewildered">bewildered</option>
+                                    <option value="muse">muse</option>
+                                    <option value="totter">totter</option>
+                                    <option value="impudence">impudence</option>
+                                    <option value="pungent">pungent</option>
+                                    <option value="part">part</option>
+                                </select>
+                                <span class="text-xs md:text-sm text-gray-600">to separate or cause something or someone to separate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity4()" id="btn-check-act4" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Lock Answers
+                    </button>
+                    <span id="act4-score" class="text-sm font-semibold text-gray-600">Score: -/10</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 4: READING COMPREHENSION ================= -->
+        <section id="step-4" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 5</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Reading Comprehension</h2>
+                <p class="text-sm text-gray-500 mb-4">Read the text again. Answer the questions.</p>
+                
+                <!-- Show & Hide Novel Excerpt Button -->
+                <div class="mb-6">
+                    <button onclick="toggleExcerptText()" class="inline-flex items-center gap-2 px-4 py-2 bg-parchment-200 hover:bg-parchment-300 text-parchment-900 rounded font-semibold text-xs uppercase tracking-wider transition">
+                        <svg class="w-4 h-4 text-burgundy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        <span id="excerpt-toggle-label">Show Jane Eyre Excerpt</span>
+                    </button>
+                    
+                    <!-- FULL TEXT EMBEDDED WITHOUT PLACEHOLDERS -->
+                    <div id="collapsible-excerpt" class="hidden mt-4 p-5 bg-parchment-50 border border-parchment-200 rounded max-h-80 overflow-y-auto text-sm font-serif text-gray-700 space-y-3 leading-relaxed">
+                        <p class="font-bold text-center text-burgundy-800 border-b border-parchment-200 pb-2 mb-2">JANE EYRE (1847) Charlotte Brontë</p>
+                        <p>John Reed was a schoolboy of fourteen years old; four years older than I, for I was but ten: large and stout for his age, with a dingy and unwholesome skin; thick lineaments in a spacious visage, heavy limbs and large extremities. He gorged himself habitually at table, which made him bilious, and gave him a dim and bleared eye and flabby cheeks. He ought now to have been at school; but his mama had taken him home for a month or two, 'on account of his delicate health.' Mr Miles, the master, affirmed that he would do very well if he had fewer cakes and sweetmeats sent him from home; but the mother's heart turned from an opinion so harsh, and inclined rather to the more refined idea that John's sallowness was owing to over-application and, perhaps, to pining after home.</p>
+                        <p>John had not much affection for his mother and sisters, and an antipathy to me. He bullied and punished me; not two or three times in the week, nor once or twice in the day, but continually: every nerve I had feared him, and every morsel of flesh in my bones shrank when he came near. There were moments when I was bewildered by the terror he inspired, because I had no appeal whatever against either his menaces or his inflictions; the servants did not like to offend their young master by taking my part against him, and Mrs Reed was blind and deaf on the subject: she never saw him strike or heard him abuse me, though he did both now and then in her very presence, more frequently, however, behind her back.</p>
+                        <p>Habitually obedient to John, I came up to his chair: he spent some three minutes in thrusting out his tongue at me as far as he could without damaging the roots: I knew he would soon strike, and while dreading the blow, I mused on the disgusting and ugly appearance of him who would presently deal it. I wonder if he read that notion in my face; for, all at once, without speaking, he struck suddenly and strongly. I tottered, and on regaining my equilibrium retired back a step or two from his chair.</p>
+                        <p>'That is for your impudence in answering mama awhile since,' said he, 'and for your sneaking way of getting behind curtains, and for the look you had in your eyes two minutes since, you rat!'</p>
+                        <p>Accustomed to John Reed's abuse, I never had an idea of replying to it; my care was how to endure the blow which would certainly follow the insult.</p>
+                        <p>'What were you doing behind the curtain?' he asked.</p>
+                        <p>'I was reading.'</p>
+                        <p>'Show the book.'</p>
+                        <p>I returned to the window and fetched it thence.</p>
+                        <p>'You have no business to take our books; you are a dependent, mama says; you have no money; your father left you none; you ought to beg, and not to live here with the gentlemen's children like us, and eat the same meals we do, and wear clothes at our mama's expense. Now, I'll teach you to rummage my bookshelves: for they are mine; all the house belongs to me, or will do in a few years. Go and stand by the door, out of the way of the mirror and the windows.'</p>
+                        <p>I did so, not at first aware what was his intention; but when I saw him lift and poise the book and stand in act to hurl it, I instinctively started aside with a cry of alarm: not soon enough, however; the volume was flung, it hit me, and I fell, striking my head against the door and cutting it. The cut bled, the pain was sharp: my terror had passed its climax; other feelings succeeded.</p>
+                        <p>'Wicked and cruel boy!' I said. 'You are like a murderer – you are like a slave-driver – you are like the Roman emperors!'</p>
+                        <p>I had read Goldsmith's History of Rome, and had formed my opinion of Nero, Caligula, etc. Also I had drawn parallels in silence, which I never thought thus to have declared aloud.</p>
+                        <p>'What! what!' he cried. 'Did she say that to me? Did you hear her, Eliza and Georgiana? Won't I tell mama? but first –'</p>
+                        <p>He ran headlong at me: I felt him grasp my hair and my shoulder: he had closed with a desperate thing. I really saw in him a tyrant, a murderer. I felt a drop or two of blood from my head trickle down my neck, and was sensible of somewhat pungent suffering: these sensations for the time predominated over fear, and I received him in frantic sort.</p>
+                        <p>I don't very well know what I did with my hands, but he called me 'Rat! Rat!' and bellowed out aloud. Aid was near him: Eliza and Georgiana had run for Mrs Reed, who was gone upstairs: she now came upon the scene, followed by Bessie and her maid Abbot. We were parted: I heard the words –</p>
+                        <p>'Dear! dear! What a fury to fly at Master John!'</p>
+                        <p>'Did ever anybody see such a picture of passion!'</p>
+                        <p>Then Mrs Reed subjoined –</p>
+                        <p>'Take her away to the red-room, and lock her in there.' Four hands were immediately laid upon me, and I was borne upstairs.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">1. What effect has John's diet had upon his appearance?</label>
+                        <input type="text" id="act5-q1" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Provide details about his physical description...">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">2. Why does Jane believe John might have attacked her?</label>
+                        <input type="text" id="act5-q2" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Explain Jane's theory on John reading her face...">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">3. Which three reasons does John give for attacking her?</label>
+                        <input type="text" id="act5-q3" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="List the three specific accusations John made...">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">4. Who pays for Jane's food and clothing?</label>
+                        <input type="text" id="act5-q4" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Name the provider...">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">5. Who does Jane compare John to and why?</label>
+                        <input type="text" id="act5-q5" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Explain Jane's classical comparisons...">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">6. Who took Jane to the red-room?</label>
+                        <input type="text" id="act5-q6" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Mention the specific household staff...">
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity5()" id="btn-check-act5" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Compare with Guide
+                    </button>
+                    <span id="act5-status" class="text-sm font-semibold text-gray-600">Unverified</span>
+                </div>
+
+                <!-- Suggested Answers Panel Revealed On Check -->
+                <div id="act5-model-answers" class="hidden mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 space-y-2 text-sm">
+                    <p class="font-bold">Suggested Class Solutions (Compare with yours):</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li><strong>Diet effect:</strong> It’s made him overweight and his skin looks unhealthy.</li>
+                        <li><strong>Jane's belief:</strong> She thinks he might know that she was thinking unkind thoughts about his appearance.</li>
+                        <li><strong>Three reasons:</strong> She was rude to his mother, she was hiding behind the curtains, she looked at him unkindly.</li>
+                        <li><strong>Payer:</strong> Mrs Reed.</li>
+                        <li><strong>Comparison:</strong> Roman emperors because they were murderers and slave-drivers and she thinks he’s just as bad.</li>
+                        <li><strong>Red-room escorted by:</strong> Bessie and Abbot.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 5: ANALYTICAL COMPREHENSION ================= -->
+        <section id="step-5" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 6</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Read Between the Lines</h2>
+                <p class="text-sm text-gray-500 mb-6">READ BETWEEN THE LINES Answer the questions. Give reasons and examples from the text.</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">1. What type of character is Mrs Reed? What evidence do we have?</label>
+                        <textarea id="act6-q1" rows="3" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Provide textual observations..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">2. How does the family treat Jane? What does this tell us about the family's situation and Jane's?</label>
+                        <textarea id="act6-q2" rows="3" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Explain the power dynamics described..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">3. What does John mean when he says 'all the house belongs to me'? What do you think will happen to John?</label>
+                        <textarea id="act6-q3" rows="3" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-burgundy-600 outline-none" placeholder="Analyze the inheritance laws and John's future path..."></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity6()" id="btn-check-act6" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Lock Answers & See Teacher's Guide
+                    </button>
+                    <span id="act6-status" class="text-sm font-semibold text-gray-600">Unverified</span>
+                </div>
+
+                <!-- Suggested Answers Activity 6 -->
+                <div id="act6-model-answers" class="hidden mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 space-y-3 text-sm">
+                    <p class="font-bold">Suggested Analytical Guidelines:</p>
+                    <ul class="space-y-3 text-gray-700 list-disc list-inside">
+                        <li><strong>1. Mrs Reed:</strong> She is weak and cannot see any of her son’s faults. We can see this in the way that she disagrees with Mr Miles and allows John to mistreat Jane. She is also cruel for ordering Jane to be locked in the red-room.</li>
+                        <li><strong>2. Family's Treatment:</strong> While the family takes care of Jane’s essential needs, (e.g., somewhere to live, food and clothing, etc.) they are cruel to her. We know that Mrs Reed feels obligated to take care of Jane as she is her only living family, but we can see that neither Jane nor the family are happy about the situation.</li>
+                        <li><strong>3. John's Claim:</strong> He means that according to the will, when Mrs Reed dies, he will inherit everything. He will probably live in the house alone or with servants.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 6: VOCABULARY IN CONTEXT ================= -->
+        <section id="step-6" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 7</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Vocabulary in Context</h2>
+                <p class="text-sm text-gray-500 mb-6">VOCABULARY Complete the sentences with the correct form of the words from the glossary.</p>
+                
+                <div class="space-y-4">
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">1.</span>
+                        <span>In many Victorian novels, the rich characters</span>
+                        <select id="act7-q1" class="act7-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Select]</option>
+                            <option value="gorge">gorge</option><option value="gorged">gorged</option><option value="pungent">pungent</option>
+                            <option value="impudence">impudence</option><option value="antipathy">antipathy</option><option value="pined">pined</option>
+                            <option value="parted">parted</option>
+                        </select>
+                        <span>on food while the poor characters starve.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">2.</span>
+                        <span>For a long time, people believed that diseases were carried by</span>
+                        <select id="act7-q2" class="act7-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Select]</option>
+                            <option value="gorge">gorge</option><option value="gorged">gorged</option><option value="pungent">pungent</option>
+                            <option value="impudence">impudence</option><option value="antipathy">antipathy</option><option value="pined">pined</option>
+                            <option value="parted">parted</option>
+                        </select>
+                        <span>smells.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">3.</span>
+                        <span>Children were expected to behave perfectly at home;</span>
+                        <select id="act7-q3" class="act7-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Select]</option>
+                            <option value="gorge">gorge</option><option value="gorged">gorged</option><option value="pungent">pungent</option>
+                            <option value="impudence">impudence</option><option value="antipathy">antipathy</option><option value="pined">pined</option>
+                            <option value="parted">parted</option>
+                        </select>
+                        <span>wasn't acceptable.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">4.</span>
+                        <span>Even when servants felt</span>
+                        <select id="act7-q4" class="act7-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Select]</option>
+                            <option value="gorge">gorge</option><option value="gorged">gorged</option><option value="pungent">pungent</option>
+                            <option value="impudence">impudence</option><option value="antipathy">antipathy</option><option value="pined">pined</option>
+                            <option value="parted">parted</option>
+                        </select>
+                        <span>to their masters, they continued to work hard.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">5.</span>
+                        <span>If orphans</span>
+                        <select id="act7-q5" class="act7-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Select]</option>
+                            <option value="gorge">gorge</option><option value="gorged">gorged</option><option value="pungent">pungent</option>
+                            <option value="impudence">impudence</option><option value="antipathy">antipathy</option><option value="pined">pined</option>
+                            <option value="parted">parted</option>
+                        </select>
+                        <span>for their parents, they didn't dare to show it.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">6.</span>
+                        <span>Wealthy children were</span>
+                        <select id="act7-q6" class="act7-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Select]</option>
+                            <option value="gorge">gorge</option><option value="gorged">gorged</option><option value="pungent">pungent</option>
+                            <option value="impudence">impudence</option><option value="antipathy">antipathy</option><option value="pined">pined</option>
+                            <option value="parted">parted</option>
+                        </select>
+                        <span>from their mothers at an early age and sent to boarding school.</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity7()" id="btn-check-act7" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Lock Answers
+                    </button>
+                    <span id="act7-score" class="text-sm font-semibold text-gray-600">Score: -/6</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 7: LISTENING SEGMENT ORDERING ================= -->
+        <section id="step-7" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 8</span>
+                <div class="flex flex-col gap-4 mt-2 mb-4 border-b border-gray-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold text-burgundy-800">Listening Word Order</h2>
+                        <p class="text-sm text-gray-500 italic mb-4">Listen to the next part of the story in which Detective Fix, who believes Mr Fogg is a bank robber, offers him help.</p>
+                        
+                        <!-- Audio Player Integration below instructions -->
+                        <div class="w-full bg-parchment-100 p-3 rounded-lg border border-parchment-200 flex flex-col items-center gap-2">
+                            <audio id="listening-audio-2" class="w-full" controls preload="metadata">
+                                <source src="audio2.mp3" type="audio/mpeg">
+                                <source src="audio2.wav" type="audio/wav">
+                                <source src="audio2.ogg" type="audio/ogg">
+                                Your browser does not support the audio element.
+                            </audio>
+                            <span class="text-xs text-gray-500 font-mono w-full text-center">audio2.mp3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gray-600 mb-4 bg-yellow-50 p-2.5 rounded border border-yellow-200">
+                    <strong>Instructions:</strong> Put the words in the order you hear them. There are two words that you do not hear.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">1. sledge</span>
+                        <select id="act8-q1" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">2. instantly</span>
+                        <select id="act8-q2" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">3. steamer</span>
+                        <select id="act8-q3" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">4. mast</span>
+                        <select id="act8-q4" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">5. plains</span>
+                        <select id="act8-q5" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">6. regain</span>
+                        <select id="act8-q6" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">7. impossible</span>
+                        <select id="act8-q7" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-col items-center">
+                        <span class="text-sm font-semibold text-gray-700">8. superior</span>
+                        <select id="act8-q8" class="act8-select mt-2 w-full bg-white border border-gray-300 rounded p-1 text-sm">
+                            <option value="">-- Choose --</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="not">Not Heard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity8()" id="btn-check-act8" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Lock Answers
+                    </button>
+                    <span id="act8-score" class="text-sm font-semibold text-gray-600">Score: -/8</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 8: CHARACTER RELATIONSHIPS ================= -->
+        <section id="step-8" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 9</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Character Relationships</h2>
+                <p class="text-sm text-gray-500 mb-6">Listen to Jane reflect on her relationship with her cousins. Complete the character notes with the names in the list. Use one of the names twice: <strong>Eliza, Georgiana, Jane, John</strong>.</p>
+                
+                <div class="space-y-4">
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">1.</span>
+                        <span>The servants take</span>
+                        <select id="act9-q1" class="act9-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Name]</option>
+                            <option value="Eliza">Eliza</option><option value="Georgiana">Georgiana</option>
+                            <option value="Jane">Jane</option><option value="John">John</option>
+                        </select>
+                        <span>'s side all the time.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">2.</span>
+                        <span>People look up to</span>
+                        <select id="act9-q2" class="act9-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Name]</option>
+                            <option value="Eliza">Eliza</option><option value="Georgiana">Georgiana</option>
+                            <option value="Jane">Jane</option><option value="John">John</option>
+                        </select>
+                        <span>.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">3.</span>
+                        <select id="act9-q3" class="act9-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Name]</option>
+                            <option value="Eliza">Eliza</option><option value="Georgiana">Georgiana</option>
+                            <option value="Jane">Jane</option><option value="John">John</option>
+                        </select>
+                        <span>uses her looks to get what she wants.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">4.</span>
+                        <select id="act9-q4" class="act9-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Name]</option>
+                            <option value="Eliza">Eliza</option><option value="Georgiana">Georgiana</option>
+                            <option value="Jane">Jane</option><option value="John">John</option>
+                        </select>
+                        <span>often calls Mrs Reed a rude name.</span>
+                    </div>
+
+                    <div class="p-3 bg-gray-50 rounded border border-gray-200 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm text-burgundy-700">5.</span>
+                        <select id="act9-q5" class="act9-select bg-white border border-gray-300 rounded px-2 py-1 text-sm font-bold text-burgundy-800">
+                            <option value="">[Name]</option>
+                            <option value="Eliza">Eliza</option><option value="Georgiana">Georgiana</option>
+                            <option value="Jane">Jane</option><option value="John">John</option>
+                        </select>
+                        <span>is scared to do anything wrong.</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity9()" id="btn-check-act9" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Lock Answers
+                    </button>
+                    <span id="act9-score" class="text-sm font-semibold text-gray-600">Score: -/5</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 9: REFLECTIVE SUMMARY ================= -->
+        <section id="step-9" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 10</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Reflective Summary</h2>
+                <p class="text-sm text-gray-500 mb-6">Listen again. Complete the summary. Write <strong>exactly one word</strong> in each gap.</p>
+                
+                <div class="bg-parchment-50 border border-parchment-200 rounded-lg p-5 leading-relaxed text-gray-800 space-y-4 font-serif">
+                    <p>
+                        While Jane is in the red-room, she thinks about her relationship with the family. She says that she is always miserable and can never 
+                        <strong class="mx-1">1.</strong><input type="text" id="act10-q1" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        anyone. She talks about her female 
+                        <strong class="mx-1">2.</strong><input type="text" id="act10-q2" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        Eliza and Georgiana. She says that Eliza is 
+                        <strong class="mx-1">3.</strong><input type="text" id="act10-q3" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word">, 
+                        headstrong and well-respected, whereas Georgiana is the beautiful one with pink cheeks and curly 
+                        <strong class="mx-1">4.</strong><input type="text" id="act10-q4" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word">. 
+                    </p>
+                    <p>
+                        She says that John is violent: he breaks the 
+                        <strong class="mx-1">5.</strong><input type="text" id="act10-q5" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        of pigeons (a type of 
+                        <strong class="mx-1">6.</strong><input type="text" id="act10-q6" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word">), 
+                        encourages the dogs to attack the 
+                        <strong class="mx-1">7.</strong><input type="text" id="act10-q7" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        and kills plants. Her 
+                        <strong class="mx-1">8.</strong><input type="text" id="act10-q8" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        still hurts after John attacked her and she decides there are only two ways to 
+                        <strong class="mx-1">9.</strong><input type="text" id="act10-q9" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        her sad life. She can either run away or 
+                        <strong class="mx-1">10.</strong><input type="text" id="act10-q10" class="act10-input w-28 px-2 py-1 border border-gray-300 rounded text-center focus:ring-1 focus:ring-burgundy-600 outline-none text-sm font-bold" placeholder="word"> 
+                        by refusing to eat or drink.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button onclick="checkActivity10()" id="btn-check-act10" class="px-6 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-medium rounded shadow transition duration-150">
+                        Check & Lock Answers
+                    </button>
+                    <span id="act10-score" class="text-sm font-semibold text-gray-600">Score: -/10</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STEP 10: WRITING PORTFOLIO ================= -->
+        <section id="step-10" class="step-section hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-lg border border-parchment-200 p-6 md:p-8">
+                <span class="bg-burgundy-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Activity 11</span>
+                <h2 class="text-2xl font-serif font-bold text-burgundy-800 mt-2 mb-2">Writing Portfolio</h2>
+                <h3 class="text-lg font-serif italic text-gray-700 mb-4">WRITING 'Physical bullying is more damaging than emotional bullying.' Write an essay giving reasons for your point of view.</h3>
+                
+                <div class="bg-gray-50 border border-gray-200 rounded p-4 text-sm space-y-2 mb-6 text-gray-700">
+                    <p class="font-bold text-burgundy-800">Ensure your essay follows this structural criteria:</p>
+                    <ul class="list-decimal list-inside space-y-1">
+                        <li><strong>1 Paragraph 1 (Introduction):</strong> Say what the quotation means to you. Explain the key words. End the paragraph with your initial opinion.</li>
+                        <li><strong>2 Paragraph 2:</strong> Give arguments that support your opinion. Give clear examples and evidence.</li>
+                        <li><strong>3 Paragraph 3:</strong> Think about the opposite opinion. Give examples, but say why the argument is weak.</li>
+                        <li><strong>4 Paragraph 4 (Conclusion):</strong> Summarise your essay and restate your opinion in your first paragraph.</li>
+                    </ul>
+                </div>
+
+                <!-- Essay Input Box -->
+                <div>
+                    <label class="block font-medium text-gray-700 mb-2">Your Discussion Essay:</label>
+                    <textarea id="student-essay" rows="12" class="w-full p-4 border border-gray-300 rounded font-sans focus:ring-2 focus:ring-burgundy-600 focus:border-transparent outline-none transition" placeholder="Draft your complete essay here (minimum 150 words)..."></textarea>
+                </div>
+
+                <!-- Show & Hide Exemplar Essay Button -->
+                <div class="mt-4">
+                    <button onclick="toggleExemplarEssay()" class="inline-flex items-center gap-2 px-4 py-2 bg-parchment-200 hover:bg-parchment-300 text-parchment-900 rounded font-semibold text-xs uppercase tracking-wider transition">
+                        <svg class="w-4 h-4 text-burgundy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        <span id="essay-toggle-label">Toggle Exemplar Essay View</span>
+                    </button>
+                    
+                    <!-- FULL EXEMPLAR DISCUSSION ESSAY UNTRUNCATED -->
+                    <div id="collapsible-essay" class="hidden mt-4 p-5 bg-parchment-50 border border-parchment-200 rounded text-sm font-serif text-gray-700 space-y-4 leading-relaxed">
+                        <p class="font-bold not-italic text-burgundy-800 text-base border-b border-parchment-200 pb-2">The Invisible Scars: Why Emotional Bullying Can Be More Damaging Than Physical Abuse</p>
+                        
+                        <p>The quotation "Physical bullying is more damaging than emotional bullying" suggests that acts of tangible, physical aggression inflict greater or more significant harm on a person than non-physical forms of abuse. In this context, "physical bullying" refers to overt actions like hitting, kicking, or pushing, which result in visible, bodily harm. "Emotional bullying," on the other hand, involves psychological warfare—such as social exclusion, spreading rumors, verbal insults, or cyberbullying. While both types of abuse are deeply destructive, the assertion that physical harm is inherently more damaging is flawed. In reality, emotional bullying often leaves deeper, more enduring scars on a victim's well-being.</p>
+                        
+                        <p>There are several compelling arguments that highlight the severe impact of emotional bullying. First and foremost, emotional abuse directly targets a person’s identity and self-worth, eroding their confidence from the inside out. Because it is invisible, it is much harder for parents and teachers to detect, meaning victims often suffer in silence for months or even years without intervention. Furthermore, in the digital age, emotional bullying via social media follows a victim home; they can never truly escape it, even in the safety of their own bedroom. For example, a student who is relentlessly excluded or mocked online by their peers can develop severe depression, chronic anxiety, and agoraphobia—conditions that completely paralyze their ability to function in society.</p>
+                        
+                        <p>Conversely, many people argue that physical bullying is more damaging because it presents an immediate threat to a person's life and physical safety. They point to examples of victims suffering from broken bones, concussions, or being hospitalized after an assault, arguing that physical pain is a much more acute and terrifying experience. While physical violence is undoubtedly horrific and must be taken seriously, this argument is weak because it overlooks how we heal. Physical injuries are visible, which usually triggers immediate intervention from authority figures, and bones eventually mend. Psychological trauma, however, can alter a person’s brain chemistry, warping their ability to trust others and build healthy relationships well into adulthood.</p>
+                        
+                        <p>In conclusion, bullying in any form is a stain on our communities that requires urgent attention. However, prioritizing the severity of physical violence over psychological torment ignores the complex nature of human trauma. Emotional bullying is a quiet, relentless assault on the psyche that can destroy a life just as effectively—if not more so—than a physical blow. Therefore, we must recognize that the wounds we cannot see are often the hardest to heal.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <button onclick="checkWritingStep()" id="btn-lock-writing" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition duration-150">
+                        Lock Portfolio & Finish
+                    </button>
+                    <button onclick="submitEntireLesson()" id="btn-submit-all" class="hidden px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg shadow-lg transform hover:-translate-y-0.5 transition duration-150 uppercase tracking-widest text-center w-full md:w-auto">
+                        Submit Final Worksheet
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FINAL RESULTS PORTAL ================= -->
+        <section id="results-portal" class="hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-xl shadow-2xl border-2 border-emerald-500 p-6 md:p-8">
+                <div class="text-center pb-6 border-b border-gray-200">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold uppercase px-3 py-1 rounded-full">Unit Completed</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-extrabold text-emerald-800 mt-2">Comprehensive Evaluation</h2>
+                    <p class="text-gray-500 mt-1">Classroom grading engine and educational feedback report</p>
+                    <div class="mt-4 p-4 bg-gray-50 rounded border border-gray-200 inline-block text-left text-sm space-y-1">
+                        <p><strong>Student Name:</strong> <span id="res-student-name" class="text-burgundy-800 font-bold">-</span></p>
+                        <p><strong>Evaluation Date:</strong> <span id="res-student-date" class="text-burgundy-800 font-bold">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Custom Colorful Score Chart Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-8 items-center">
+                    
+                    <!-- Circular Score Gauge -->
+                    <div class="flex flex-col items-center justify-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <span class="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">Overall Score Percentage</span>
+                        <div class="relative w-40 h-40">
+                            <!-- Circular SVG -->
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#e5e7eb" stroke-width="10" />
+                                <circle id="score-gauge" cx="50" cy="50" r="40" fill="transparent" stroke="#10b981" stroke-width="10" 
+                                        stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="res-score-percent" class="text-3xl font-black text-gray-800">0%</span>
+                                <span id="res-points-ratio" class="text-xs font-medium text-gray-400">0/39 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Bar Charts for Activities -->
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-4">
+                        <span class="text-sm font-semibold uppercase tracking-wider text-gray-500 block">Performance Breakdown</span>
+                        
+                        <!-- Glossary matching bar -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                                <span>Activity 4 (Glossary Matching)</span>
+                                <span id="bar-val-act4">0% (0/10)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                                <div id="bar-act4" class="h-3 transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Context vocabulary bar -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                                <span>Activity 7 (In Context Vocabulary)</span>
+                                <span id="bar-val-act7">0% (0/6)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                                <div id="bar-act7" class="h-3 transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Listening ordering bar -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                                <span>Activity 8 (Listening Word Order)</span>
+                                <span id="bar-val-act8">0% (0/8)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                                <div id="bar-act8" class="h-3 transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Listening character notes bar -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                                <span>Activity 9 (Listening Notes)</span>
+                                <span id="bar-val-act9">0% (0/5)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                                <div id="bar-act9" class="h-3 transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Listening Summary bar -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                                <span>Activity 10 (Summary Cloze Passage)</span>
+                                <span id="bar-val-act10">0% (0/10)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                                <div id="bar-act10" class="h-3 transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Feedback Comments -->
+                <div class="p-6 bg-parchment-100 border border-parchment-200 rounded-lg my-6">
+                    <h3 class="font-serif font-bold text-burgundy-800 text-lg mb-2">Classroom Performance Feedback</h3>
+                    <p id="res-feedback-text" class="text-sm text-gray-700 leading-relaxed"></p>
+                </div>
+
+                <!-- exactly 8 specific recommendations based on user answers and results -->
+                <div class="mt-8 border-t border-gray-200 pt-6">
+                    <h3 class="font-serif font-extrabold text-2xl text-burgundy-800 mb-4">Academic Recommendations Portfolio</h3>
+                    <p class="text-sm text-gray-500 mb-4 italic">Tailored pedagogical guidance compiled dynamically based on your worksheet telemetry:</p>
+                    <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Filled via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Activity Controls Navigation Panel -->
+        <div id="nav-controls" class="mt-8 flex justify-between items-center gap-4">
+            <button id="btn-back" onclick="navigate(-1)" class="opacity-50 cursor-not-allowed inline-flex items-center gap-2 px-5 py-2.5 bg-gray-300 text-gray-700 font-bold rounded-lg transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Previous Section
+            </button>
+            <button id="btn-next" onclick="navigate(1)" class="inline-flex items-center gap-2 px-5 py-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white font-bold rounded-lg shadow-md transition">
+                Next Section
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="bg-parchment-200 border-t border-parchment-200 py-6 text-center text-xs text-parchment-900 mt-12">
+        <p>&copy; 2026 Mr. Rocha's English Academy. All Rights Reserved. "Jane Eyre" Classroom Toolkit.</p>
+    </footer>
+
+    <!-- INTERACTIVE WORKSHEET STATE CONTROL JAVASCRIPT -->
+    <script>
+        // Progress Step Logic (10 distinct sequential sections)
+        let currentStep = 1;
+        const totalSteps = 10;
+        
+        // Track Student Activity Scores
+        const studentScores = {
+            act1: { complete: false },
+            act4: { correct: 0, total: 10, complete: false, answers: [] },
+            act5: { complete: false, answers: [] },
+            act6: { complete: false, answers: [] },
+            act7: { correct: 0, total: 6, complete: false, answers: [] },
+            act8: { correct: 0, total: 8, complete: false, answers: [] },
+            act9: { correct: 0, total: 5, complete: false, answers: [] },
+            act10: { correct: 0, total: 10, complete: false, answers: [] },
+            act11: { complete: false, text: "" }
+        };
+
+        // Keys for checking
+        const act4Keys = ["bilious", "gorge", "pine", "antipathy", "bewildered", "muse", "totter", "impudence", "pungent", "part"];
+        const act7Keys = ["gorge", "pungent", "impudence", "antipathy", "pined", "parted"];
+        const act8Keys = ["3", "not", "1", "4", "5", "2", "not", "6"]; // Order of steamer (1), regain (2), sledge (3), mast (4), plains (5), superior (6)
+        const act9Keys = ["John", "Eliza", "Georgiana", "John", "Jane"];
+        const act10Keys = ["please", "cousins", "selfish", "hair", "necks", "bird", "sheep", "head", "escape", "die"];
+
+        // Initialize state
+        window.addEventListener('load', () => {
+            const dateInput = document.getElementById('lesson-date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+            updateStepView();
+        });
+
+        // Navigation Engine with Auto Top Scroll
+        function navigate(direction) {
+            const nextStep = currentStep + direction;
+            if (nextStep >= 1 && nextStep <= totalSteps) {
+                currentStep = nextStep;
+                updateStepView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Handle structural view display toggles
+        function updateStepView() {
+            // Hide all steps
+            document.querySelectorAll('.step-section').forEach(sec => sec.classList.add('hidden'));
+            
+            // Show current step
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+
+            // Navigation adjustments
+            const backBtn = document.getElementById('btn-back');
+            const nextBtn = document.getElementById('btn-next');
+            const submitBtn = document.getElementById('btn-submit-all');
+
+            if (currentStep === 1) {
+                backBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                backBtn.disabled = true;
+            } else {
+                backBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                backBtn.disabled = false;
+            }
+
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                if (studentScores.act11.complete) {
+                    submitBtn.classList.remove('hidden');
+                }
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+
+            // Update Progress Bar
+            const progressPercent = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('progress-percent').innerText = `${progressPercent}% Completed`;
+            
+            const stepLabels = [
+                "Warm-Up Reflective Inquiry",
+                "Background & Exposition Reading",
+                "Glossary Match Definition Builder",
+                "Reading Comprehension",
+                "Read Between The Lines Analysis",
+                "Context Vocabulary Exercises",
+                "Word Ordering Auditory Session",
+                "Character Notes Profiles",
+                "Captivity Summary Cloze",
+                "Writing Submission Portfolio"
+            ];
+            document.getElementById('step-indicator').innerText = `Step ${currentStep} of ${totalSteps}: ${stepLabels[currentStep - 1]}`;
+        }
+
+        // Toggle Content Sections
+        function toggleExcerptText() {
+            const element = document.getElementById('collapsible-excerpt');
+            const label = document.getElementById('excerpt-toggle-label');
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                label.innerText = "Hide Jane Eyre Excerpt";
+            } else {
+                element.classList.add('hidden');
+                label.innerText = "Show Jane Eyre Excerpt";
+            }
+        }
+
+        function toggleExemplarEssay() {
+            const element = document.getElementById('collapsible-essay');
+            const label = document.getElementById('essay-toggle-label');
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                label.innerText = "Hide Exemplar Essay View";
+            } else {
+                element.classList.add('hidden');
+                label.innerText = "Show Exemplar Essay View";
+            }
+        }
+
+        // ================= ACTIVITY EVALUATION SCHEMES =================
+
+        // Activity 1 checking
+        function checkActivity1() {
+            const q1 = document.getElementById('act1-q1').value.trim();
+            const q2 = document.getElementById('act1-q2').value.trim();
+            const q3 = document.getElementById('act1-q3').value.trim();
+
+            if (!q1 || !q2 || !q3) {
+                alert("Please answer all warm-up questions before locking.");
+                return;
+            }
+
+            document.getElementById('act1-q1').disabled = true;
+            document.getElementById('act1-q1').classList.add('locked-input');
+            document.getElementById('act1-q2').disabled = true;
+            document.getElementById('act1-q2').classList.add('locked-input');
+            document.getElementById('act1-q3').disabled = true;
+            document.getElementById('act1-q3').classList.add('locked-input');
+
+            studentScores.act1.complete = true;
+            document.getElementById('btn-check-act1').disabled = true;
+            document.getElementById('btn-check-act1').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('act1-status').innerHTML = "🔒 <strong>Locked & Saved Successfully</strong>";
+        }
+
+        // Activity 4 Glossary Match
+        function checkActivity4() {
+            let correctCount = 0;
+            const selects = document.querySelectorAll('.act4-select');
+            
+            let allFilled = true;
+            selects.forEach(sel => { if (!sel.value) allFilled = false; });
+            if (!allFilled) {
+                alert("Please answer all glossary definitions before checking.");
+                return;
+            }
+
+            for (let i = 1; i <= 10; i++) {
+                const selectEl = document.getElementById(`act4-q${i}`);
+                const studentVal = selectEl.value;
+                const correctVal = act4Keys[i - 1];
+
+                selectEl.disabled = true;
+                selectEl.classList.add('locked-input');
+
+                if (studentVal === correctVal) {
+                    correctCount++;
+                    selectEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else {
+                    selectEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    const indicator = document.createElement('span');
+                    indicator.className = "text-xs font-bold text-emerald-700 ml-1";
+                    indicator.innerText = `(${correctVal})`;
+                    selectEl.parentNode.appendChild(indicator);
+                }
+            }
+
+            studentScores.act4.correct = correctCount;
+            studentScores.act4.complete = true;
+
+            document.getElementById('act4-score').innerHTML = `Score: <strong class="${correctCount >= 7 ? 'text-emerald-700' : 'text-red-700'}">${correctCount}/10</strong>`;
+            document.getElementById('btn-check-act4').disabled = true;
+            document.getElementById('btn-check-act4').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Activity 5 Comprehension
+        function checkActivity5() {
+            let filled = true;
+            for(let i=1; i<=6; i++) {
+                const elVal = document.getElementById(`act5-q${i}`).value.trim();
+                if (!elVal) filled = false;
+            }
+            if(!filled) {
+                alert("Please write comprehensive thoughts for all six questions first.");
+                return;
+            }
+
+            for(let i=1; i<=6; i++) {
+                const el = document.getElementById(`act5-q${i}`);
+                el.disabled = true;
+                el.classList.add('locked-input');
+            }
+
+            studentScores.act5.complete = true;
+            document.getElementById('act5-model-answers').classList.remove('hidden');
+            document.getElementById('btn-check-act5').disabled = true;
+            document.getElementById('btn-check-act5').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('act5-status').innerHTML = "🔒 <strong>Saved & Model Solutions Displayed</strong>";
+        }
+
+        // Activity 6 Read Between the Lines
+        function checkActivity6() {
+            let filled = true;
+            for(let i=1; i<=3; i++) {
+                const elVal = document.getElementById(`act6-q${i}`).value.trim();
+                if (!elVal) filled = false;
+            }
+            if(!filled) {
+                alert("Please write details for all three prompts first.");
+                return;
+            }
+
+            for(let i=1; i<=3; i++) {
+                const el = document.getElementById(`act6-q${i}`);
+                el.disabled = true;
+                el.classList.add('locked-input');
+            }
+
+            studentScores.act6.complete = true;
+            document.getElementById('act6-model-answers').classList.remove('hidden');
+            document.getElementById('btn-check-act6').disabled = true;
+            document.getElementById('btn-check-act6').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('act6-status').innerHTML = "🔒 <strong>Locked & Analytical Guidelines Displayed</strong>";
+        }
+
+        // Activity 7 Context Vocabulary Checking
+        function checkActivity7() {
+            let correctCount = 0;
+            const selects = document.querySelectorAll('.act7-select');
+            
+            let allFilled = true;
+            selects.forEach(sel => { if (!sel.value) allFilled = false; });
+            if (!allFilled) {
+                alert("Complete all sentences in the text passage to proceed.");
+                return;
+            }
+
+            for (let i = 1; i <= 6; i++) {
+                const selectEl = document.getElementById(`act7-q${i}`);
+                const studentVal = selectEl.value;
+                const correctVal = act7Keys[i - 1];
+
+                selectEl.disabled = true;
+                selectEl.classList.add('locked-input');
+
+                if (studentVal === correctVal) {
+                    correctCount++;
+                    selectEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else {
+                    selectEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    const indicator = document.createElement('span');
+                    indicator.className = "text-xs font-bold text-emerald-700 ml-1";
+                    indicator.innerText = `(${correctVal})`;
+                    selectEl.parentNode.appendChild(indicator);
+                }
+            }
+
+            studentScores.act7.correct = correctCount;
+            studentScores.act7.complete = true;
+
+            document.getElementById('act7-score').innerHTML = `Score: <strong class="${correctCount >= 4 ? 'text-emerald-700' : 'text-red-700'}">${correctCount}/6</strong>`;
+            document.getElementById('btn-check-act7').disabled = true;
+            document.getElementById('btn-check-act7').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Activity 8 Word Order Checking
+        function checkActivity8() {
+            let correctCount = 0;
+            const selects = document.querySelectorAll('.act8-select');
+            
+            let allFilled = true;
+            selects.forEach(sel => { if (!sel.value) allFilled = false; });
+            if (!allFilled) {
+                alert("Please select order parameters for each listening term.");
+                return;
+            }
+
+            for (let i = 1; i <= 8; i++) {
+                const selectEl = document.getElementById(`act8-q${i}`);
+                const studentVal = selectEl.value;
+                const correctVal = act8Keys[i - 1];
+
+                selectEl.disabled = true;
+                selectEl.classList.add('locked-input');
+
+                if (studentVal === correctVal) {
+                    correctCount++;
+                    selectEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else {
+                    selectEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    const displayLabel = correctVal === 'not' ? 'Not Heard' : `${correctVal}st`;
+                    const indicator = document.createElement('span');
+                    indicator.className = "text-xs font-bold text-emerald-700 mt-1 block text-center";
+                    indicator.innerText = `Key: ${displayLabel}`;
+                    selectEl.parentNode.appendChild(indicator);
+                }
+            }
+
+            studentScores.act8.correct = correctCount;
+            studentScores.act8.complete = true;
+
+            document.getElementById('act8-score').innerHTML = `Score: <strong class="${correctCount >= 6 ? 'text-emerald-700' : 'text-red-700'}">${correctCount}/8</strong>`;
+            document.getElementById('btn-check-act8').disabled = true;
+            document.getElementById('btn-check-act8').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Activity 9 Character Notes
+        function checkActivity9() {
+            let correctCount = 0;
+            const selects = document.querySelectorAll('.act9-select');
+            
+            let allFilled = true;
+            selects.forEach(sel => { if (!sel.value) allFilled = false; });
+            if (!allFilled) {
+                alert("Complete the character matching fields before checking.");
+                return;
+            }
+
+            for (let i = 1; i <= 5; i++) {
+                const selectEl = document.getElementById(`act9-q${i}`);
+                const studentVal = selectEl.value;
+                const correctVal = act9Keys[i - 1];
+
+                selectEl.disabled = true;
+                selectEl.classList.add('locked-input');
+
+                if (studentVal === correctVal) {
+                    correctCount++;
+                    selectEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else {
+                    selectEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    const indicator = document.createElement('span');
+                    indicator.className = "text-xs font-bold text-emerald-700 ml-1";
+                    indicator.innerText = `(${correctVal})`;
+                    selectEl.parentNode.appendChild(indicator);
+                }
+            }
+
+            studentScores.act9.correct = correctCount;
+            studentScores.act9.complete = true;
+
+            document.getElementById('act9-score').innerHTML = `Score: <strong class="${correctCount >= 4 ? 'text-emerald-700' : 'text-red-700'}">${correctCount}/5</strong>`;
+            document.getElementById('btn-check-act9').disabled = true;
+            document.getElementById('btn-check-act9').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Activity 10 Summary Cloze
+        function checkActivity10() {
+            let correctCount = 0;
+            const inputs = document.querySelectorAll('.act10-input');
+            
+            let allFilled = true;
+            inputs.forEach(inp => { if (!inp.value.trim()) allFilled = false; });
+            if (!allFilled) {
+                alert("Fill out all 10 summary blank fields with a single word first.");
+                return;
+            }
+
+            for (let i = 1; i <= 10; i++) {
+                const inputEl = document.getElementById(`act10-q${i}`);
+                const studentVal = inputEl.value.trim().toLowerCase();
+                const correctVal = act10Keys[i - 1];
+
+                inputEl.disabled = true;
+                inputEl.classList.add('locked-input');
+
+                if (studentVal === correctVal) {
+                    correctCount++;
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else {
+                    inputEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    const indicator = document.createElement('span');
+                    indicator.className = "text-xs font-bold text-emerald-700 block text-center mt-1";
+                    indicator.innerText = `(${correctVal})`;
+                    inputEl.parentNode.insertBefore(indicator, inputEl.nextSibling);
+                }
+            }
+
+            studentScores.act10.correct = correctCount;
+            studentScores.act10.complete = true;
+
+            document.getElementById('act10-score').innerHTML = `Score: <strong class="${correctCount >= 7 ? 'text-emerald-700' : 'text-red-700'}">${correctCount}/10</strong>`;
+            document.getElementById('btn-check-act10').disabled = true;
+            document.getElementById('btn-check-act10').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Lock Writing Step
+        function checkWritingStep() {
+            const essayVal = document.getElementById('student-essay').value.trim();
+            if (essayVal.length < 150) {
+                alert("To complete your portfolio task, please compose your essay reflecting on the comparative damage of bullying (Minimum 150 words).");
+                return;
+            }
+
+            document.getElementById('student-essay').disabled = true;
+            document.getElementById('student-essay').classList.add('locked-input');
+
+            studentScores.act11.complete = true;
+            studentScores.act11.text = essayVal;
+
+            document.getElementById('btn-lock-writing').disabled = true;
+            document.getElementById('btn-lock-writing').classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // Show Submit Button
+            document.getElementById('btn-submit-all').classList.remove('hidden');
+        }
+
+        // ================= CONSOLIDATION & EVALUATION RESULTS PORTAL =================
+
+        function submitEntireLesson() {
+            // Name Check
+            const name = document.getElementById('student-name').value.trim();
+            const rawDate = document.getElementById('lesson-date').value;
+            
+            if (!name) {
+                alert("Attention: Please enter your name at the top of the page before submitting.");
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            // Ensure all objective checking activities are done
+            if (!studentScores.act4.complete || !studentScores.act7.complete || !studentScores.act8.complete || !studentScores.act9.complete || !studentScores.act10.complete) {
+                alert("Please check and lock all of your previous activities before final submission.");
+                return;
+            }
+
+            // Populate metadata
+            document.getElementById('res-student-name').innerText = name;
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const dateObj = new Date(rawDate);
+            const formattedDate = isNaN(dateObj) ? "Today" : dateObj.toLocaleDateString("en-US", options);
+            document.getElementById('res-student-date').innerText = formattedDate;
+
+            // Compute overall scores
+            const earnedPoints = studentScores.act4.correct + studentScores.act7.correct + studentScores.act8.correct + studentScores.act9.correct + studentScores.act10.correct;
+            const totalPoints = 39; // 10 + 6 + 8 + 5 + 10
+            const finalPercentage = Math.round((earnedPoints / totalPoints) * 100);
+
+            // Hide normal navigation and layout steps
+            document.querySelectorAll('.step-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('nav-controls').classList.add('hidden');
+            
+            // Show results screen
+            const portal = document.getElementById('results-portal');
+            portal.classList.remove('hidden');
+
+            document.getElementById('res-score-percent').innerText = `${finalPercentage}%`;
+            document.getElementById('res-points-ratio').innerText = `${earnedPoints} / ${totalPoints} points`;
+
+            // Draw Score Gauge
+            const offset = 251.2 - (251.2 * (finalPercentage / 100));
+            document.getElementById('score-gauge').style.strokeDashoffset = offset;
+
+            // Update performance bar displays (Color-coded)
+            updateBarMetric('bar-act4', 'bar-val-act4', studentScores.act4.correct, 10, 'bg-red-500');
+            updateBarMetric('bar-act7', 'bar-val-act7', studentScores.act7.correct, 6, 'bg-orange-500');
+            updateBarMetric('bar-act8', 'bar-val-act8', studentScores.act8.correct, 8, 'bg-yellow-500');
+            updateBarMetric('bar-act9', 'bar-val-act9', studentScores.act9.correct, 5, 'bg-emerald-500');
+            updateBarMetric('bar-act10', 'bar-val-act10', studentScores.act10.correct, 10, 'bg-blue-500');
+
+            // Feedback Logic
+            let critiqueText = "";
+            if (finalPercentage >= 85) {
+                critiqueText = `Sensational output, ${name}! Your performance demonstrates flawless comprehension, excellent vocabulary integration, and stellar close-listening skills. You show exceptional readiness to explore complex Victorian literature. Keep up the brilliant standard!`;
+            } else if (finalPercentage >= 65) {
+                critiqueText = `Solid work, ${name}! You are showing strong mastery of standard reading comprehension and fundamental vocabulary skills. Reviewing subtle context clues and listening prompts will easily push your performance to the elite level.`;
+            } else {
+                critiqueText = `Good effort, ${name}. Some of the complex language features and auditory cues proved difficult in this worksheet. I recommend focusing on vocabulary building and repeating difficult listening tracks. This will help you identify the core answers more easily.`;
+            }
+            document.getElementById('res-feedback-text').innerText = critiqueText;
+
+            // Generate exactly 8 specific recommendations
+            generateSpecificRecommendations();
+
+            portal.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateBarMetric(barId, valId, score, max, colorClass) {
+            const pct = Math.round((score / max) * 100);
+            const bar = document.getElementById(barId);
+            bar.style.width = `${pct}%`;
+            document.getElementById(valId).innerText = `${pct}% (${score}/${max})`;
+            bar.className = `h-3 transition-all duration-1000 ${colorClass}`;
+        }
+
+        // Helper to compile exactly 8 academic recommendations
+        function generateSpecificRecommendations() {
+            const container = document.getElementById('recommendations-container');
+            container.innerHTML = ""; 
+
+            const recs = [
+                {
+                    title: "Victorian Novel Lexicon Mastery",
+                    text: "Your work in Activities 4 and 7 shows that classic vocabulary plays a key role in understanding this unit. Practice using words like 'bilious' and 'antipathy' in your own regular dialogue."
+                },
+                {
+                    title: "Auditory Tone Identification",
+                    text: "When listening to audio tracks (such as Activities 8 and 9), focus on how different tones convey power dynamics and underlying relationships."
+                },
+                {
+                    title: "Close Textual Analysis Strategies",
+                    text: "Improve your performance in textual activities by carefully identifying the surrounding descriptors to determine whether a blank requires an adjective, noun, or verb."
+                },
+                {
+                    title: "Comparative Literary Contrast Mapping",
+                    text: "Compare physical and moral character profiles (such as Jane's frailty versus John Reed's size) to analyze how physiological descriptions are used to mirror moral behavior."
+                },
+                {
+                    title: "Active Summarization Practice",
+                    text: "For activities like the summary cloze in Activity 10, try writing a quick 3-sentence summary of your reading immediately after finishing each text."
+                },
+                {
+                    title: "Sentence Synthesis Training",
+                    text: "Work on converting your vocabulary words into various other parts of speech (for example, transforming the adjective 'pungent' into the noun 'pungency')."
+                },
+                {
+                    title: "Advanced Essay Structural Planning",
+                    text: "To enhance your argumentative essays (Activity 11), use clear transitions like 'consequently,' 'conversely,' and 'whereas' to clarify the relationship between opposing viewpoints."
+                },
+                {
+                    title: "Exploring Historical Context",
+                    text: "Jane's dependency and comparisons to Roman tyrants mirror Victorian-era social structures. Try researching the lived experiences of female orphans during this time."
+                }
+            ];
+
+            // Render all 8 cards beautifully
+            recs.forEach((r, idx) => {
+                const card = document.createElement('div');
+                card.className = "p-4 bg-parchment-50 border border-parchment-200 rounded-lg flex gap-3 shadow-sm";
+                card.innerHTML = `
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-burgundy-700 text-white flex items-center justify-center font-bold text-sm">
+                        ${idx + 1}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-burgundy-900 text-sm md:text-base">${r.title}</h4>
+                        <p class="text-xs md:text-sm text-gray-600 mt-1 leading-relaxed">${r.text}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
